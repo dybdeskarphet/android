@@ -1,0 +1,22 @@
+# Shared configuration for Samsung devices (e.g., Galaxy S26 & Tab S10 FE).
+# Auto-loaded when `ro.product.manufacturer` matches "samsung" (case-insensitive).
+
+settings:
+  global:
+    protect_battery: "3"
+    battery_protection_threshold: "80"
+  secure:
+    refresh_rate_mode: "1"
+  system:
+    samsung_errorlog_agree: "0"
+    double_tap_to_sleep: "1"
+    mcf_continuity: "0"
+    adaptive_fast_charging: "1"
+    wireless_fast_charging: "1"
+  device_config: {}
+
+permissions: {}
+appops: {}
+
+debloat: []
+apps: []

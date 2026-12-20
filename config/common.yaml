@@ -1,0 +1,59 @@
+# Shared configuration applied to every Android device.
+# Layered merge order: common.yaml -> manufacturers/<mfr>.yaml -> devices/<model>.yaml
+
+settings:
+  global:
+    private_dns_mode: "hostname"
+    private_dns_specifier: "dns.quad9.net"
+    adb_allowed_connection_time: "0"
+    ble_scan_always_enabled: "0"
+    mobile_data_always_on: "0"
+    wifi_wakeup_enabled: "0"
+    force_resizable_activities: "1"
+  secure:
+    ui_night_mode: "2"
+    navigation_mode: "2"
+  system:
+    display_battery_percentage: "1"
+    sound_effects_enabled: "0"
+    vibrate_when_ringing: "0"
+  device_config: {}
+    # Format:
+    # <namespace>:
+    #   <key>: <value or null to delete>
+
+permissions: {}
+  # Format:
+  # <package.name>:
+  #   grant:
+  #     - android.permission.POST_NOTIFICATIONS
+  #   revoke:
+  #     - android.permission.READ_CONTACTS
+
+appops: {}
+  # Format:
+  # <package.name>:
+  #   RUN_ANY_IN_BACKGROUND: ignore
+
+debloat: []
+  # Packages to force-stop, clear data/cache, and uninstall (--user 0) or disable.
+
+apps: []
+  # Supported sources: github, fdroid, izzyondroid, playstore
+  # Non-Play-Store apps are automatically included in `droidctl obtainium`.
+  # Examples:
+  # - id: dev.imranr.obtainium.fdroid
+  #   name: Obtainium
+  #   source: github
+  #   repo: ImranR98/Obtainium
+  #   apk_regex: "fdroid.*arm64-v8a"
+  #   categories: ["Tools"]
+  # - id: org.fdroid.fdroid
+  #   name: F-Droid
+  #   source: fdroid
+  # - id: com.aurora.store
+  #   name: Aurora Store
+  #   source: izzyondroid
+  # - id: org.signal.android
+  #   name: Signal
+  #   source: playstore
