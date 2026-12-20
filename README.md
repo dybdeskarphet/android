@@ -1,4 +1,4 @@
-# droidctl
+# android (droidctl)
 
 Declarative, layered Android device configuration over `adb` (PC-only).
 
@@ -44,12 +44,14 @@ Pass `--serial <adb-serial>` when more than one device is connected, or `--manuf
 ## App sources & Obtainium sync
 
 Supported `source` values in `apps`:
+
 - `github` (`repo: owner/name`, optional `apk_regex`, `prerelease`)
 - `fdroid`
 - `izzyondroid`
 - `playstore` — tries `apkeep` first (handles single and split `.apks`/`.xapk` bundles via `adb install-multiple`), and falls back to opening `market://details?id=<pkg>` on the device if `apkeep` is missing or fails.
 
 Optional environment variables for `apkeep` / GitHub (never stored in YAML):
+
 - `APKEEP_BIN` — custom path to `apkeep`
 - `DROIDCTL_PLAY_EMAIL`, `DROIDCTL_PLAY_TOKEN` (AAS token) or `DROIDCTL_PLAY_AUTH_TOKEN`
 - `GITHUB_TOKEN` / `GH_TOKEN`
